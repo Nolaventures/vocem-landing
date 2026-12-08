@@ -143,6 +143,8 @@ section{padding:96px 0}
 .post p + p{margin-top:10px}
 .post .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
 
+.why{padding:80px 0 0}
+.why .split{align-items:start}
 .sources{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
 .sources .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .sources p{font-size:14px;color:var(--ink-3);margin-right:8px}
@@ -208,9 +210,10 @@ footer a:hover{color:var(--ink)}
     <p class="pre">Starting with payments &amp; fintech</p>
     <h1>Your industry’s news, <span>with your take on it.</span> Posted daily.</h1>
     <p class="sub">Vōcem reads your industry every morning, writes a take an operator would actually hold, lets you push back, and publishes the result to LinkedIn in your voice. You never start from a blank page.</p>
-    <form action="https://app.vocemai.com/start" method="GET">
+    <form class="signup" action="https://formspree.io/f/mblqkoad" method="POST" data-next="https://app.vocemai.com/start">
       <label for="email" style="position:absolute;left:-9999px">Work email</label>
       <input id="email" name="email" type="email" placeholder="Work email" required autocomplete="email">
+      <input type="hidden" name="_subject" value="Vōcem sign-up">
       <button class="btn btn-lg btn-accent" type="submit">Get tomorrow’s brief</button>
     </form>
     <p class="fine">First ten posts free. No card required.</p>
@@ -265,6 +268,18 @@ footer a:hover{color:var(--ink)}
   </div>
 </div>
 
+
+<section class="why">
+  <div class="wrap split">
+    <div>
+      <h2 style="max-width:11em">The best ideas don’t win. The most visible ones do.</h2>
+    </div>
+    <div>
+      <p class="sub">Board seats, speaking slots, press calls and the good consulting work go to whoever is findable. Someone with five years and a point of view will beat your twenty years of silence, every time.</p>
+      <p class="sub" style="margin-top:14px">You don’t need a content strategy. You need a repeatable ten minutes a day, and something worth saying in them. That is the whole product.</p>
+    </div>
+  </div>
+</section>
 <section id="how">
   <div class="wrap">
     <h2>You don’t write. You decide.</h2>
@@ -317,7 +332,7 @@ footer a:hover{color:var(--ink)}
     <p class="sub" style="margin:14px auto 0">Get your point of view in front of the people who should already know you.</p>
     <div class="plan">
       <div class="amt"><s>$29</s> $9.99<small>/ month</small></div>
-      <p class="small muted" style="margin-top:6px">Introductory price for early members. Locked in for as long as you stay subscribed.</p>
+      <p class="small muted" style="margin-top:6px">Founding-member price for the first 100 members. Locked in for as long as you stay subscribed.</p>
       <ul>
         <li>The brief, every weekday</li>
         <li>Unlimited takes, challenges and drafts</li>
@@ -335,9 +350,10 @@ footer a:hover{color:var(--ink)}
 <div class="cta-end">
   <h2>Tomorrow’s brief is already being written.</h2>
   <p>Sign up tonight. It’s in your inbox before your workday starts, in your time zone.</p>
-  <form action="https://app.vocemai.com/start" method="GET">
+  <form class="signup" action="https://formspree.io/f/mblqkoad" method="POST" data-next="https://app.vocemai.com/start">
     <label for="email2" style="position:absolute;left:-9999px">Work email</label>
     <input id="email2" name="email" type="email" placeholder="Work email" required autocomplete="email">
+    <input type="hidden" name="_subject" value="Vōcem sign-up">
     <button class="btn btn-lg" type="submit">Get tomorrow’s brief</button>
   </form>
 </div>
@@ -345,9 +361,23 @@ footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Vōcem · NOLA Venture Studios LLC</div>
+    <div>© 2026 Vōcem · NOLA Venture Studios LLC<br><span style="opacity:.8">vōx → vōcem · Latin, “the voice that is heard”</span></div>
     <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@vocemai.com">hello@vocemai.com</a></div>
   </div>
 </footer>
+
+<script>
+document.querySelectorAll("form.signup").forEach(function(f){
+  f.addEventListener("submit", async function(e){
+    e.preventDefault();
+    var btn=f.querySelector("button"); var orig=btn.textContent; btn.disabled=true; btn.textContent="One moment…";
+    try{
+      var r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+      if(!r.ok) throw new Error("bad");
+      f.innerHTML='<p class="fine" style="font-size:15px;color:inherit">You’re on the list. Your first brief arrives when we open the doors.</p>';
+    }catch(err){ btn.disabled=false; btn.textContent=orig; alert("That didn’t go through. Email hello@vocemai.com and we’ll add you by hand."); }
+  });
+});
+</script>
 </body>
 </html>
